@@ -3,7 +3,6 @@
 **Nombre:** Deyvid Santiago Galarza Gonzalez  
 **Código:** 202210034601  
 **Asignatura:** Herramientas y visualización de datos  
-**Entrega:** 26 de mayo de 2026
 
 ---
 
@@ -30,7 +29,7 @@ API REST construida con **Node.js + Express** que expone métricas en formato Pr
 
 ```bash
 # Clonar el repositorio
-git clone <URL-del-repositorio>
+git clone https://github.com/SantiagoGalarzaG/Metricas_en_formato_Prometheus.git
 cd mi-monitoreo
 
 # Levantar todos los servicios
