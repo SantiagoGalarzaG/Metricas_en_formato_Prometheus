@@ -1,0 +1,39 @@
+groups:
+  - name: api_alerts
+    rules:
+
+      # Alerta si la tasa de errores supera el 10% en los últimos 5 minutos
+      - alert: AltaTasaDeErrores
+        expr: |
+          sum(rate(http_requests_total{status_code=~"5.."}[5m]))
+          /
+          sum(rate(http_requests_total[5m])) > 0.10
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Alta tasa de errores en la API"
+          description: "Más del 10% de los requests están fallando en los últimos 5 minutos."
+
+      # Alerta si la latencia promedio supera 2 segundos
+      - alert: AltaLatencia
+        expr: |
+          rate(http_request_duration_seconds_sum[5m])
+          /
+          rate(http_request_duration_seconds_count[5m]) > 2
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latencia alta detectada"
+          description: "El tiempo de respuesta promedio supera los 2 segundos."
+
+      # Alerta si la API deja de responder
+      - alert: APINoDisponible
+        expr: up{job="api-monitoreo"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "API no disponible"
+          description: "Prometheus no puede alcanzar el endpoint /metrics de la API."

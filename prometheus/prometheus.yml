@@ -1,0 +1,28 @@
+global:
+  scrape_interval: 15s        # Cada 15s Prometheus va a buscar métricas
+  evaluation_interval: 15s    # Cada 15s evalúa las reglas de alerta
+
+# ─── REGLAS DE ALERTA (bonus) ───────────────────────────────────────────────
+rule_files:
+  - "alerts.yml"
+
+# ─── CONFIGURACIÓN DE ALERTMANAGER (bonus) ──────────────────────────────────
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ['alertmanager:9093']
+
+# ─── TARGETS — APIs y servicios a monitorear ────────────────────────────────
+scrape_configs:
+
+  # Nuestra API REST
+  - job_name: 'api-monitoreo'
+    static_configs:
+      - targets: ['api:4000']    # 'api' = nombre del servicio en docker-compose
+    metrics_path: '/metrics'
+    scrape_interval: 10s         # Más frecuente para ver cambios rápido en el video
+
+  # El propio Prometheus se monitorea a sí mismo
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
